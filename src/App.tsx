@@ -53,6 +53,7 @@ const App = () => (
               <Route path="packages" element={<AdminPackages />} />
               <Route path="applications" element={<AdminApplications />} />
               <Route path="form-fields" element={<AdminFormFields />} />
+              <Route path="branding" element={<AdminBranding />} />
               <Route path="settings" element={<AdminSettings />} />
             </Route>
 

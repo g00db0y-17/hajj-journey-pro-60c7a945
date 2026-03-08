@@ -160,14 +160,18 @@ export default function ApplyPage() {
             <p className="text-xs text-muted-foreground mt-2">Save this ID to track your application status</p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center flex-wrap">
             <Button variant="gold" onClick={generatePDF}>
               <Download className="h-4 w-4 mr-2" /> Download Receipt (PDF)
+            </Button>
+            <Button variant="outline" className="bg-green-600 hover:bg-green-700 text-white border-green-600" onClick={sendWhatsAppToApplicant}>
+              <MessageCircle className="h-4 w-4 mr-2" /> Send WhatsApp Confirmation
             </Button>
             <Button variant="outline" onClick={() => navigate('/track')}>
               <Search className="h-4 w-4 mr-2" /> Track Application
             </Button>
             <Button variant="ghost" onClick={() => navigate('/')}>Back to Home</Button>
+          </div>
           </div>
         </div>
       </div>

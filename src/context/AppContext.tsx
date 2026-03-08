@@ -164,6 +164,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (error) console.error('updateApplicationStatus error:', error);
   }, []);
 
+  const updateApplicationNotes = useCallback(async (id: string, notes: string) => {
+    const { error } = await supabase.from('applications').update({ admin_notes: notes } as any).eq('id', id);
+    if (!error) setApplications(prev => prev.map(a => a.id === id ? { ...a, adminNotes: notes } : a));
+    if (error) console.error('updateApplicationNotes error:', error);
+  }, []);
+
   const updateSettingsHandler = useCallback((newSettings: Partial<SiteSettings>) => {
     setSettings(prev => ({ ...prev, ...newSettings }));
   }, []);

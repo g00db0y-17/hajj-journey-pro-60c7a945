@@ -35,6 +35,38 @@ export default function ApplyPage() {
       toast({ title: 'Please select a package', variant: 'destructive' });
       return;
     }
+
+    // Duplicate check using configured field (e.g. passportNumber)
+    const checkField = settings.duplicateCheckField || 'passportNumber';
+    const checkValue = formData[checkField]?.trim();
+    if (checkValue) {
+      const existing = applications.find(app => {
+        const fieldVal = app.data?.[checkField]?.trim();
+        if (fieldVal?.toLowerCase() !== checkValue.toLowerCase()) return false;
+        
+        // If pending - block
+        if (app.status === 'pending') return true;
+        // If rejected - allow reapply
+        if (app.status === 'rejected') return false;
+        // If approved - check cooldown
+        if (app.status === 'approved') {
+          const approvedDate = new Date(app.createdAt);
+          const cooldownMonths = settings.reapplyCooldownMonths || 3;
+          const cooldownEnd = new Date(approvedDate);
+          cooldownEnd.setMonth(cooldownEnd.getMonth() + cooldownMonths);
+          return new Date() < cooldownEnd;
+        }
+        return false;
+      });
+
+      if (existing) {
+        const statusMsg = existing.status === 'pending'
+          ? 'আপনার আগের আবেদন এখনও প্রক্রিয়াধীন আছে। অনুগ্রহ করে অপেক্ষা করুন।'
+          : `আপনার আবেদন ইতিমধ্যে অনুমোদিত হয়েছে। ${settings.reapplyCooldownMonths || 3} মাস পর আবার আবেদন করতে পারবেন।`;
+        toast({ title: 'ডুপ্লিকেট আবেদন!', description: statusMsg, variant: 'destructive' });
+        return;
+      }
+    }
     const newApp = await addApplication({ packageId: selectedPackage, data: { ...formData, selectedPackage } });
     setSubmittedApp(newApp);
     setSubmitted(true);

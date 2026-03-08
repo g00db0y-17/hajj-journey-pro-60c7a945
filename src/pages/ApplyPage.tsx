@@ -7,14 +7,17 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useApp } from '@/context/AppContext';
 import { useToast } from '@/hooks/use-toast';
-import { CheckCircle } from 'lucide-react';
+import { CheckCircle, Download, Search, Copy } from 'lucide-react';
+import { Application } from '@/data/types';
+import jsPDF from 'jspdf';
 
 export default function ApplyPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { packages, formFields, addApplication } = useApp();
+  const { packages, formFields, addApplication, settings } = useApp();
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
+  const [submittedApp, setSubmittedApp] = useState<Application | null>(null);
   const [formData, setFormData] = useState<Record<string, string>>({});
   const [selectedPackage, setSelectedPackage] = useState(id || '');
 
@@ -22,7 +25,6 @@ export default function ApplyPage() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Check required fields
     for (const field of sortedFields) {
       if (field.required && !formData[field.id] && field.type !== 'file') {
         toast({ title: `Please fill ${field.label}`, variant: 'destructive' });
@@ -33,25 +35,122 @@ export default function ApplyPage() {
       toast({ title: 'Please select a package', variant: 'destructive' });
       return;
     }
-    addApplication({ packageId: selectedPackage, data: { ...formData, selectedPackage } });
+    const newApp = addApplication({ packageId: selectedPackage, data: { ...formData, selectedPackage } });
+    setSubmittedApp(newApp);
     setSubmitted(true);
     toast({ title: 'Application Submitted!', description: 'We will contact you shortly.' });
+  };
+
+  const generatePDF = () => {
+    if (!submittedApp) return;
+    const pkg = packages.find(p => p.id === submittedApp.packageId);
+    const doc = new jsPDF();
+    
+    // Header
+    doc.setFontSize(22);
+    doc.setTextColor(22, 101, 52);
+    doc.text(settings.agencyName, 105, 25, { align: 'center' });
+    
+    doc.setFontSize(14);
+    doc.setTextColor(100);
+    doc.text('Application Receipt', 105, 35, { align: 'center' });
+    
+    // Divider
+    doc.setDrawColor(22, 101, 52);
+    doc.setLineWidth(0.5);
+    doc.line(20, 42, 190, 42);
+    
+    // Tracking info
+    doc.setFontSize(12);
+    doc.setTextColor(0);
+    doc.text(`Tracking ID: ${submittedApp.trackingId}`, 20, 55);
+    doc.text(`Date: ${new Date(submittedApp.createdAt).toLocaleDateString()}`, 20, 63);
+    doc.text(`Status: ${submittedApp.status.toUpperCase()}`, 20, 71);
+    
+    if (pkg) {
+      doc.text(`Package: ${pkg.name}`, 20, 79);
+      doc.text(`Price: $${pkg.price.toLocaleString()}`, 20, 87);
+      doc.text(`Duration: ${pkg.duration}`, 20, 95);
+    }
+    
+    // Divider
+    doc.line(20, 102, 190, 102);
+    
+    // Applicant details
+    doc.setFontSize(14);
+    doc.setTextColor(22, 101, 52);
+    doc.text('Applicant Information', 20, 115);
+    
+    doc.setFontSize(11);
+    doc.setTextColor(0);
+    let y = 125;
+    for (const field of sortedFields) {
+      const value = submittedApp.data[field.id];
+      if (value && field.type !== 'file') {
+        doc.setFont('helvetica', 'bold');
+        doc.text(`${field.label}:`, 20, y);
+        doc.setFont('helvetica', 'normal');
+        doc.text(value, 80, y);
+        y += 8;
+        if (y > 270) { doc.addPage(); y = 20; }
+      }
+    }
+    
+    // Footer
+    y += 15;
+    doc.setDrawColor(200);
+    doc.line(20, y, 190, y);
+    y += 10;
+    doc.setFontSize(9);
+    doc.setTextColor(120);
+    doc.text(`${settings.agencyName} | ${settings.phone} | ${settings.email}`, 105, y, { align: 'center' });
+    doc.text('Track your application at our website using your Tracking ID', 105, y + 6, { align: 'center' });
+    
+    doc.save(`hajj-application-${submittedApp.trackingId}.pdf`);
+  };
+
+  const copyTrackingId = () => {
+    if (submittedApp) {
+      navigator.clipboard.writeText(submittedApp.trackingId);
+      toast({ title: 'Tracking ID copied!' });
+    }
   };
 
   const updateField = (fieldId: string, value: string) => {
     setFormData(prev => ({ ...prev, [fieldId]: value }));
   };
 
-  if (submitted) {
+  if (submitted && submittedApp) {
     return (
       <div className="min-h-[70vh] flex items-center justify-center bg-background">
-        <div className="text-center max-w-md mx-auto p-8">
+        <div className="text-center max-w-lg mx-auto p-8">
           <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-accent flex items-center justify-center">
             <CheckCircle className="h-10 w-10 text-secondary" />
           </div>
-          <h1 className="font-display text-3xl font-bold text-foreground mb-4">Application Submitted!</h1>
-          <p className="text-muted-foreground mb-6">Thank you for your application. Our team will review it and contact you within 24 hours.</p>
-          <Button variant="gold" onClick={() => navigate('/')}>Back to Home</Button>
+          <h1 className="font-display text-3xl font-bold text-foreground mb-2">Application Submitted!</h1>
+          <p className="text-muted-foreground mb-6">Our team will review it and contact you within 24 hours.</p>
+          
+          {/* Tracking ID Card */}
+          <div className="bg-card border-2 border-primary/30 rounded-lg p-6 mb-6">
+            <p className="text-sm text-muted-foreground mb-2">Your Tracking ID</p>
+            <div className="flex items-center justify-center gap-2">
+              <span className="font-mono text-2xl font-bold text-primary">{submittedApp.trackingId}</span>
+              <Button variant="ghost" size="icon" onClick={copyTrackingId}>
+                <Copy className="h-4 w-4" />
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground mt-2">Save this ID to track your application status</p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Button variant="gold" onClick={generatePDF}>
+              <Download className="h-4 w-4 mr-2" /> Download Receipt (PDF)
+            </Button>
+            <Button variant="outline" onClick={() => navigate('/track')}>
+              <Search className="h-4 w-4 mr-2" /> Track Application
+            </Button>
+            <Button variant="ghost" onClick={() => navigate('/')}>Back to Home</Button>
+          </div>
         </div>
       </div>
     );
@@ -113,7 +212,7 @@ export default function ApplyPage() {
                 }
               }}
             />
-            {formData[field.id] && (
+            {formData[field.id] && formData[field.id].startsWith('data:image') && (
               <img src={formData[field.id]} alt="Preview" className="w-20 h-20 object-cover rounded border" />
             )}
             <p className="text-xs text-muted-foreground">Accepted: JPG, PNG, PDF (Max 5MB)</p>

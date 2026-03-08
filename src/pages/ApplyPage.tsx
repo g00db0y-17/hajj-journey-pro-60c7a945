@@ -122,6 +122,18 @@ export default function ApplyPage() {
     }
   };
 
+  const sendWhatsAppToApplicant = () => {
+    if (!submittedApp) return;
+    const phone = submittedApp.data?.phone?.replace(/\s+/g, '').replace('+', '');
+    if (!phone) {
+      toast({ title: 'Phone number not available', variant: 'destructive' });
+      return;
+    }
+    const pkg = packages.find(p => p.id === submittedApp.packageId);
+    const msg = `🕋 *Assalamu Alaikum!*%0A%0AYour Hajj application has been received successfully!%0A%0A📋 *Tracking ID:* ${submittedApp.trackingId}%0A📦 *Package:* ${pkg?.name || 'N/A'}%0A💰 *Price:* $${pkg?.price?.toLocaleString() || 'N/A'}%0A%0ATrack your application: ${window.location.origin}/track%0A%0A— ${settings.agencyName}`;
+    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+  };
+
   const updateField = (fieldId: string, value: string) => {
     setFormData(prev => ({ ...prev, [fieldId]: value }));
   };

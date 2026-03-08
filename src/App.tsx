@@ -19,6 +19,8 @@ import AdminApplications from "@/pages/admin/AdminApplications";
 import AdminFormFields from "@/pages/admin/AdminFormFields";
 import TrackApplicationPage from "@/pages/TrackApplicationPage";
 import AdminSettings from "@/pages/admin/AdminSettings";
+import AdminBranding from "@/pages/admin/AdminBranding";
+import DynamicBranding from "@/components/DynamicBranding";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +31,7 @@ const App = () => (
       <AppProvider>
         <Toaster />
         <Sonner />
+        <DynamicBranding />
         <BrowserRouter>
           <Routes>
             {/* Public Routes */}
@@ -50,6 +53,7 @@ const App = () => (
               <Route path="packages" element={<AdminPackages />} />
               <Route path="applications" element={<AdminApplications />} />
               <Route path="form-fields" element={<AdminFormFields />} />
+              <Route path="branding" element={<AdminBranding />} />
               <Route path="settings" element={<AdminSettings />} />
             </Route>
 

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Package, FileText, Settings, LogOut, Menu, X, FormInput } from 'lucide-react';
+import { LayoutDashboard, Package, FileText, Settings, LogOut, Menu, X, FormInput, Paintbrush } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/context/AppContext';
 import { cn } from '@/lib/utils';
@@ -10,6 +10,7 @@ const adminLinks = [
   { name: 'Packages', path: '/admin/packages', icon: Package },
   { name: 'Applications', path: '/admin/applications', icon: FileText },
   { name: 'Form Fields', path: '/admin/form-fields', icon: FormInput },
+  { name: 'Branding', path: '/admin/branding', icon: Paintbrush },
   { name: 'Settings', path: '/admin/settings', icon: Settings },
 ];
 
@@ -34,9 +35,13 @@ export default function AdminLayout() {
         <div className="p-6 border-b border-primary-foreground/10">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full gold-gradient flex items-center justify-center">
-                <span className="text-foreground font-display font-bold text-sm">ح</span>
-              </div>
+              {settings.logoUrl ? (
+                <img src={settings.logoUrl} alt={settings.agencyName} className="w-8 h-8 rounded-full object-cover" />
+              ) : (
+                <div className="w-8 h-8 rounded-full gold-gradient flex items-center justify-center">
+                  <span className="text-foreground font-display font-bold text-sm">ح</span>
+                </div>
+              )}
               <span className="font-display font-bold text-sm">{settings.agencyName}</span>
             </div>
             <button className="lg:hidden" onClick={() => setSidebarOpen(false)}>

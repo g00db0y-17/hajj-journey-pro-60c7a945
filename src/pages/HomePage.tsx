@@ -1,9 +1,10 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Shield, Users, Clock, CheckCircle, ChevronRight, Quote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/context/AppContext';
-import heroImage from '@/assets/hero-hajj.jpg';
+import heroImageDefault from '@/assets/hero-hajj.jpg';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -29,11 +30,33 @@ export default function HomePage() {
     ? packages.filter(p => p.featured)
     : packages.slice(0, 3);
 
+  const heroSlides = settings.heroSlides && settings.heroSlides.length > 0 ? settings.heroSlides : [heroImageDefault];
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  useEffect(() => {
+    if (heroSlides.length <= 1) return;
+    const timer = setInterval(() => {
+      setCurrentSlide(prev => (prev + 1) % heroSlides.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [heroSlides.length]);
+
   return (
     <div>
       {/* Hero */}
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        <img src={heroImage} alt="Holy Kaaba during Hajj" className="absolute inset-0 w-full h-full object-cover" />
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={currentSlide}
+            src={heroSlides[currentSlide]}
+            alt="Holy Kaaba during Hajj"
+            className="absolute inset-0 w-full h-full object-cover"
+            initial={{ opacity: 0, scale: 1.05 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1 }}
+          />
+        </AnimatePresence>
         <div className="hero-overlay absolute inset-0" />
         <div className="relative z-10 container text-center text-primary-foreground">
           <motion.p

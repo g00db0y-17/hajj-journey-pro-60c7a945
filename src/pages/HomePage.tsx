@@ -1,9 +1,10 @@
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Star, Shield, Users, Clock, CheckCircle, ChevronRight, Quote } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/context/AppContext';
-import heroImage from '@/assets/hero-hajj.jpg';
+import heroImageDefault from '@/assets/hero-hajj.jpg';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },

@@ -10,7 +10,7 @@ interface AppContextType {
   addPackage: (pkg: Omit<HajjPackage, 'id'>) => void;
   updatePackage: (id: string, pkg: Partial<HajjPackage>) => void;
   deletePackage: (id: string) => void;
-  addApplication: (app: Omit<Application, 'id' | 'status' | 'createdAt'>) => void;
+  addApplication: (app: Omit<Application, 'id' | 'status' | 'createdAt' | 'trackingId'>) => Application;
   updateApplicationStatus: (id: string, status: Application['status']) => void;
   updateSettings: (settings: Partial<SiteSettings>) => void;
   setFormFields: (fields: FormField[]) => void;

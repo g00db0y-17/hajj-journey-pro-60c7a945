@@ -3,11 +3,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useApp } from '@/context/AppContext';
 import { useToast } from '@/hooks/use-toast';
 
 export default function AdminSettings() {
-  const { settings, updateSettings } = useApp();
+  const { settings, updateSettings, formFields } = useApp();
   const { toast } = useToast();
   const [form, setForm] = useState(settings);
 
@@ -49,6 +50,30 @@ export default function AdminSettings() {
           <div className="space-y-2">
             <Label>Google Map Embed URL</Label>
             <Textarea value={form.mapEmbed} onChange={e => setForm(f => ({ ...f, mapEmbed: e.target.value }))} rows={2} />
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <h3 className="font-display font-semibold text-foreground border-b pb-2">আবেদন নিয়ন্ত্রণ</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label>ডুপ্লিকেট চেক ফিল্ড</Label>
+              <Select value={form.duplicateCheckField || 'passportNumber'} onValueChange={v => setForm(f => ({ ...f, duplicateCheckField: v }))}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {formFields.map(field => (
+                    <SelectItem key={field.id} value={field.id}>{field.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+              <p className="text-xs text-muted-foreground">এই ফিল্ড দিয়ে ডুপ্লিকেট আবেদন চেক করা হবে</p>
+            </div>
+            <div className="space-y-2">
+              <Label>পুনরায় আবেদনের সময়কাল (মাস)</Label>
+              <Input type="number" min={1} max={24} value={form.reapplyCooldownMonths || 3}
+                onChange={e => setForm(f => ({ ...f, reapplyCooldownMonths: parseInt(e.target.value) || 3 }))} />
+              <p className="text-xs text-muted-foreground">অনুমোদনের পর কত মাস পর আবার আবেদন করতে পারবে</p>
+            </div>
           </div>
         </div>
 

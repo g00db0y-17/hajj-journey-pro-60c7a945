@@ -207,7 +207,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const login = useCallback((password: string) => {
-    if (password === 'admin123') {
+    if (password === 'rafi.01721') {
       setIsAdmin(true);
       return true;
     }

@@ -14,13 +14,13 @@ import jsPDF from 'jspdf';
 export default function ApplyPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { packages, formFields, addApplication, settings } = useApp();
+  const { packages, formFields, applications, addApplication, settings } = useApp();
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
   const [submittedApp, setSubmittedApp] = useState<Application | null>(null);
   const [formData, setFormData] = useState<Record<string, string>>({});
   const [selectedPackage, setSelectedPackage] = useState(id || '');
-
+  const [checking, setChecking] = useState(false);
   const sortedFields = [...formFields].sort((a, b) => a.order - b.order);
 
   const handleSubmit = async (e: React.FormEvent) => {

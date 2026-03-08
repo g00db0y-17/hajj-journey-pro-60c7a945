@@ -16,6 +16,7 @@ export type Database = {
     Tables: {
       applications: {
         Row: {
+          admin_notes: string | null
           created_at: string
           data: Json
           id: string
@@ -24,6 +25,7 @@ export type Database = {
           tracking_id: string
         }
         Insert: {
+          admin_notes?: string | null
           created_at?: string
           data?: Json
           id?: string
@@ -32,6 +34,7 @@ export type Database = {
           tracking_id: string
         }
         Update: {
+          admin_notes?: string | null
           created_at?: string
           data?: Json
           id?: string

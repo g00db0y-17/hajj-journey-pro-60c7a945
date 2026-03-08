@@ -63,8 +63,8 @@ export default function AdminPackages() {
     setShowForm(false);
   };
 
-  const handleDelete = (id: string) => {
-    deletePackage(id);
+  const handleDelete = async (id: string) => {
+    await deletePackage(id);
     toast({ title: 'Package deleted' });
   };
 

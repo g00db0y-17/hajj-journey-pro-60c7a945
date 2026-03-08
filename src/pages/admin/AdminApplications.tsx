@@ -7,8 +7,8 @@ export default function AdminApplications() {
   const { applications, packages, formFields, updateApplicationStatus } = useApp();
   const { toast } = useToast();
 
-  const handleStatusChange = (id: string, status: 'pending' | 'approved' | 'rejected') => {
-    updateApplicationStatus(id, status);
+  const handleStatusChange = async (id: string, status: 'pending' | 'approved' | 'rejected') => {
+    await updateApplicationStatus(id, status);
     toast({ title: `Application ${status}` });
   };
 

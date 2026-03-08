@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useApp } from '@/context/AppContext';
 import { useToast } from '@/hooks/use-toast';
-import { CheckCircle, Download, Search, Copy } from 'lucide-react';
+import { CheckCircle, Download, Search, Copy, MessageCircle } from 'lucide-react';
 import { Application } from '@/data/types';
 import jsPDF from 'jspdf';
 

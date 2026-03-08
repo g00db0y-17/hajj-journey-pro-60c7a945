@@ -39,6 +39,12 @@ export default function ApplyPage() {
     setSubmittedApp(newApp);
     setSubmitted(true);
     toast({ title: 'Application Submitted!', description: 'We will contact you shortly.' });
+
+    // Auto-open WhatsApp to notify admin
+    const pkg = packages.find(p => p.id === selectedPackage);
+    const adminPhone = settings.phone.replace(/\s+/g, '').replace('+', '');
+    const adminMsg = `🕋 *New Hajj Application!*%0A%0A📋 Tracking ID: ${newApp.trackingId}%0A👤 Name: ${formData.fullName || 'N/A'}%0A📞 Phone: ${formData.phone || 'N/A'}%0A📦 Package: ${pkg?.name || 'N/A'}%0A💰 Price: $${pkg?.price?.toLocaleString() || 'N/A'}%0A📅 Date: ${new Date().toLocaleDateString()}`;
+    window.open(`https://wa.me/${adminPhone}?text=${adminMsg}`, '_blank');
   };
 
   const generatePDF = () => {

@@ -10,7 +10,7 @@ interface AppContextType {
   addPackage: (pkg: Omit<HajjPackage, 'id'>) => void;
   updatePackage: (id: string, pkg: Partial<HajjPackage>) => void;
   deletePackage: (id: string) => void;
-  addApplication: (app: Omit<Application, 'id' | 'status' | 'createdAt'>) => void;
+  addApplication: (app: Omit<Application, 'id' | 'status' | 'createdAt' | 'trackingId'>) => Application;
   updateApplicationStatus: (id: string, status: Application['status']) => void;
   updateSettings: (settings: Partial<SiteSettings>) => void;
   setFormFields: (fields: FormField[]) => void;
@@ -42,13 +42,23 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setPackages(prev => prev.filter(p => p.id !== id));
   }, []);
 
-  const addApplication = useCallback((app: Omit<Application, 'id' | 'status' | 'createdAt'>) => {
-    setApplications(prev => [...prev, {
+  const generateTrackingId = () => {
+    const prefix = 'HAJJ';
+    const year = new Date().getFullYear();
+    const random = Math.random().toString(36).substring(2, 8).toUpperCase();
+    return `${prefix}-${year}-${random}`;
+  };
+
+  const addApplication = useCallback((app: Omit<Application, 'id' | 'status' | 'createdAt' | 'trackingId'>) => {
+    const newApp: Application = {
       ...app,
       id: Date.now().toString(),
+      trackingId: generateTrackingId(),
       status: 'pending',
       createdAt: new Date().toISOString(),
-    }]);
+    };
+    setApplications(prev => [...prev, newApp]);
+    return newApp;
   }, []);
 
   const updateApplicationStatus = useCallback((id: string, status: Application['status']) => {

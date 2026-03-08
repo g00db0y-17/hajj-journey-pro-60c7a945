@@ -22,6 +22,7 @@ export interface FormField {
 
 export interface Application {
   id: string;
+  trackingId: string;
   packageId: string;
   data: Record<string, string>;
   status: 'pending' | 'approved' | 'rejected';

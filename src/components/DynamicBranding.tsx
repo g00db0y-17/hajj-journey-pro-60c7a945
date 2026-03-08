@@ -52,5 +52,12 @@ export default function DynamicBranding() {
     }
   }, [settings.faviconUrl]);
 
+  // Apply dynamic title
+  useEffect(() => {
+    if (settings.agencyName) {
+      document.title = `${settings.agencyName} | Premium Hajj Packages`;
+    }
+  }, [settings.agencyName]);
+
   return null;
 }

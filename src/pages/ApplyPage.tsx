@@ -75,8 +75,28 @@ export default function ApplyPage() {
     // Auto-open WhatsApp to notify admin
     const pkg = packages.find(p => p.id === selectedPackage);
     const adminPhone = settings.phone.replace(/\s+/g, '').replace('+', '');
-    const adminMsg = `🕋 *New Hajj Application!*%0A%0A📋 Tracking ID: ${newApp.trackingId}%0A👤 Name: ${formData.fullName || 'N/A'}%0A📞 Phone: ${formData.phone || 'N/A'}%0A📦 Package: ${pkg?.name || 'N/A'}%0A💰 Price: $${pkg?.price?.toLocaleString() || 'N/A'}%0A📅 Date: ${new Date().toLocaleDateString()}`;
-    window.open(`https://wa.me/${adminPhone}?text=${adminMsg}`, '_blank');
+    const adminMsg = [
+      `🕋 *নতুন হজ্জ আবেদন!*`,
+      ``,
+      `━━━━━━━━━━━━━━━━━━`,
+      `📋 *ট্র্যাকিং আইডি:* ${newApp.trackingId}`,
+      `👤 *নাম:* ${formData.fullName || 'N/A'}`,
+      `📞 *ফোন:* ${formData.phone || 'N/A'}`,
+      `📧 *ইমেইল:* ${formData.email || 'N/A'}`,
+      `🛂 *পাসপোর্ট:* ${formData.passportNumber || 'N/A'}`,
+      `━━━━━━━━━━━━━━━━━━`,
+      `📦 *প্যাকেজ:* ${pkg?.name || 'N/A'}`,
+      `💰 *মূল্য:* $${pkg?.price?.toLocaleString() || 'N/A'}`,
+      `⏳ *সময়কাল:* ${pkg?.duration || 'N/A'}`,
+      `━━━━━━━━━━━━━━━━━━`,
+      `📅 *তারিখ:* ${new Date().toLocaleDateString('bn-BD')}`,
+      `⏰ *সময়:* ${new Date().toLocaleTimeString('bn-BD')}`,
+      ``,
+      `✅ অনুগ্রহ করে দ্রুত পর্যালোচনা করুন।`,
+      ``,
+      `— ${settings.agencyName}`,
+    ].join('\n');
+    window.open(`https://wa.me/${adminPhone}?text=${encodeURIComponent(adminMsg)}`, '_blank');
   };
 
   const generatePDF = () => {

@@ -24,8 +24,37 @@ export default function AdminApplications() {
     const phone = app.data?.phone;
     if (phone) {
       const cleanPhone = phone.replace(/[^0-9]/g, '');
-      const statusBn = status === 'approved' ? '✅ অনুমোদিত' : status === 'rejected' ? '❌ প্রত্যাখ্যাত' : '⏳ পেন্ডিং';
-      const message = `${settings.agencyName}\n\nপ্রিয় ${app.data?.fullName || 'আবেদনকারী'},\n\nআপনার আবেদন (${app.trackingId}) এর স্ট্যাটাস আপডেট হয়েছে:\n${statusBn}\n\nধন্যবাদ।`;
+      const pkg = packages.find(p => p.id === app.packageId);
+      const statusEmoji = status === 'approved' ? '✅' : status === 'rejected' ? '❌' : '⏳';
+      const statusBn = status === 'approved' ? 'অনুমোদিত' : status === 'rejected' ? 'প্রত্যাখ্যাত' : 'পেন্ডিং';
+      const message = [
+        `🕋 *${settings.agencyName}*`,
+        ``,
+        `━━━━━━━━━━━━━━━━━━`,
+        `প্রিয় *${app.data?.fullName || 'আবেদনকারী'}*,`,
+        ``,
+        `আপনার হজ্জ আবেদনের স্ট্যাটাস আপডেট হয়েছে:`,
+        ``,
+        `📋 *ট্র্যাকিং আইডি:* ${app.trackingId}`,
+        `📦 *প্যাকেজ:* ${pkg?.name || 'N/A'}`,
+        `💰 *মূল্য:* $${pkg?.price?.toLocaleString() || 'N/A'}`,
+        `━━━━━━━━━━━━━━━━━━`,
+        ``,
+        `${statusEmoji} *স্ট্যাটাস:* ${statusBn}`,
+        ``,
+        status === 'approved'
+          ? `🎉 *মোবারকবাদ!* আপনার হজ্জ আবেদন অনুমোদিত হয়েছে। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করবো।`
+          : status === 'rejected'
+          ? `দুঃখিত, এই মুহূর্তে আপনার আবেদন গ্রহণ করা সম্ভব হয়নি। বিস্তারিত জানতে যোগাযোগ করুন।`
+          : `আপনার আবেদন পর্যালোচনাধীন আছে। অনুগ্রহ করে অপেক্ষা করুন।`,
+        ``,
+        `━━━━━━━━━━━━━━━━━━`,
+        `📞 যোগাযোগ: ${settings.phone}`,
+        `📧 ইমেইল: ${settings.email}`,
+        ``,
+        `জাযাকাল্লাহু খাইরান 🤲`,
+        `— *${settings.agencyName}*`,
+      ].join('\n');
       window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`, '_blank');
     }
   };

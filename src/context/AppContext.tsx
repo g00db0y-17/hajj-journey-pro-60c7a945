@@ -228,7 +228,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     <AppContext.Provider value={{
       packages, applications, settings, formFields, isAdmin, loading,
       addPackage, updatePackage, deletePackage,
-      addApplication, updateApplicationStatus,
+      addApplication, updateApplicationStatus, updateApplicationNotes,
       updateSettings: updateSettingsHandler,
       setFormFields, addFormField, updateFormField, deleteFormField,
       login, logout, refreshData: fetchAll,

@@ -27,6 +27,7 @@ export interface Application {
   data: Record<string, string>;
   status: 'pending' | 'approved' | 'rejected';
   createdAt: string;
+  adminNotes?: string;
 }
 
 export interface SiteSettings {

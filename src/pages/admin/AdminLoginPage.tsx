@@ -41,7 +41,7 @@ export default function AdminLoginPage() {
             </div>
             <Button type="submit" variant="gold" size="lg" className="w-full">Login</Button>
           </form>
-          <p className="text-xs text-muted-foreground text-center mt-4">Demo password: admin123</p>
+          
         </div>
       </div>
     </div>

@@ -37,6 +37,14 @@ export interface SiteSettings {
   mapEmbed: string;
   reapplyCooldownMonths: number;
   duplicateCheckField: string;
+  logoUrl: string;
+  faviconUrl: string;
+  heroSlides: string[];
+  colors: {
+    primary: string;
+    secondary: string;
+    gold: string;
+  };
   socialLinks: {
     facebook: string;
     twitter: string;

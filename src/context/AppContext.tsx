@@ -53,6 +53,7 @@ const mapDbApplication = (row: any): Application => ({
   data: row.data as Record<string, string>,
   status: row.status as Application['status'],
   createdAt: row.created_at,
+  adminNotes: row.admin_notes || '',
 });
 
 const mapDbFormField = (row: any): FormField => ({

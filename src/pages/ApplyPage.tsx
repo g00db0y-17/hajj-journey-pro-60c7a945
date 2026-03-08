@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useApp } from '@/context/AppContext';
 import { useToast } from '@/hooks/use-toast';
-import { CheckCircle, Download, Search, Copy } from 'lucide-react';
+import { CheckCircle, Download, Search, Copy, MessageCircle } from 'lucide-react';
 import { Application } from '@/data/types';
 import jsPDF from 'jspdf';
 
@@ -39,6 +39,12 @@ export default function ApplyPage() {
     setSubmittedApp(newApp);
     setSubmitted(true);
     toast({ title: 'Application Submitted!', description: 'We will contact you shortly.' });
+
+    // Auto-open WhatsApp to notify admin
+    const pkg = packages.find(p => p.id === selectedPackage);
+    const adminPhone = settings.phone.replace(/\s+/g, '').replace('+', '');
+    const adminMsg = `🕋 *New Hajj Application!*%0A%0A📋 Tracking ID: ${newApp.trackingId}%0A👤 Name: ${formData.fullName || 'N/A'}%0A📞 Phone: ${formData.phone || 'N/A'}%0A📦 Package: ${pkg?.name || 'N/A'}%0A💰 Price: $${pkg?.price?.toLocaleString() || 'N/A'}%0A📅 Date: ${new Date().toLocaleDateString()}`;
+    window.open(`https://wa.me/${adminPhone}?text=${adminMsg}`, '_blank');
   };
 
   const generatePDF = () => {
@@ -116,6 +122,18 @@ export default function ApplyPage() {
     }
   };
 
+  const sendWhatsAppToApplicant = () => {
+    if (!submittedApp) return;
+    const phone = submittedApp.data?.phone?.replace(/\s+/g, '').replace('+', '');
+    if (!phone) {
+      toast({ title: 'Phone number not available', variant: 'destructive' });
+      return;
+    }
+    const pkg = packages.find(p => p.id === submittedApp.packageId);
+    const msg = `🕋 *Assalamu Alaikum!*%0A%0AYour Hajj application has been received successfully!%0A%0A📋 *Tracking ID:* ${submittedApp.trackingId}%0A📦 *Package:* ${pkg?.name || 'N/A'}%0A💰 *Price:* $${pkg?.price?.toLocaleString() || 'N/A'}%0A%0ATrack your application: ${window.location.origin}/track%0A%0A— ${settings.agencyName}`;
+    window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+  };
+
   const updateField = (fieldId: string, value: string) => {
     setFormData(prev => ({ ...prev, [fieldId]: value }));
   };
@@ -142,9 +160,12 @@ export default function ApplyPage() {
             <p className="text-xs text-muted-foreground mt-2">Save this ID to track your application status</p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center flex-wrap">
             <Button variant="gold" onClick={generatePDF}>
               <Download className="h-4 w-4 mr-2" /> Download Receipt (PDF)
+            </Button>
+            <Button variant="outline" className="bg-green-600 hover:bg-green-700 text-white border-green-600" onClick={sendWhatsAppToApplicant}>
+              <MessageCircle className="h-4 w-4 mr-2" /> Send WhatsApp Confirmation
             </Button>
             <Button variant="outline" onClick={() => navigate('/track')}>
               <Search className="h-4 w-4 mr-2" /> Track Application

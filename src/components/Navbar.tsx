@@ -36,9 +36,13 @@ export default function Navbar() {
       <nav className="bg-background/95 backdrop-blur-md sticky top-0 z-50 border-b">
         <div className="container flex justify-between items-center h-16">
           <Link to="/" className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-full green-gradient flex items-center justify-center">
-              <span className="text-primary-foreground font-display font-bold text-lg">ح</span>
-            </div>
+            {settings.logoUrl ? (
+              <img src={settings.logoUrl} alt={settings.agencyName} className="h-10 w-10 rounded-full object-cover" />
+            ) : (
+              <div className="w-10 h-10 rounded-full green-gradient flex items-center justify-center">
+                <span className="text-primary-foreground font-display font-bold text-lg">ح</span>
+              </div>
+            )}
             <span className="font-display font-bold text-xl text-foreground">{settings.agencyName}</span>
           </Link>
 

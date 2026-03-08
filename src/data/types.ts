@@ -35,6 +35,8 @@ export interface SiteSettings {
   email: string;
   address: string;
   mapEmbed: string;
+  reapplyCooldownMonths: number;
+  duplicateCheckField: string;
   socialLinks: {
     facebook: string;
     twitter: string;

@@ -172,7 +172,6 @@ export default function ApplyPage() {
             </Button>
             <Button variant="ghost" onClick={() => navigate('/')}>Back to Home</Button>
           </div>
-          </div>
         </div>
       </div>
     );

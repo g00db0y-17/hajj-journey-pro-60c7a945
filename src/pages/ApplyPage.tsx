@@ -23,7 +23,7 @@ export default function ApplyPage() {
 
   const sortedFields = [...formFields].sort((a, b) => a.order - b.order);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     for (const field of sortedFields) {
       if (field.required && !formData[field.id] && field.type !== 'file') {
@@ -35,7 +35,7 @@ export default function ApplyPage() {
       toast({ title: 'Please select a package', variant: 'destructive' });
       return;
     }
-    const newApp = addApplication({ packageId: selectedPackage, data: { ...formData, selectedPackage } });
+    const newApp = await addApplication({ packageId: selectedPackage, data: { ...formData, selectedPackage } });
     setSubmittedApp(newApp);
     setSubmitted(true);
     toast({ title: 'Application Submitted!', description: 'We will contact you shortly.' });

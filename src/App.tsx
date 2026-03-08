@@ -17,6 +17,7 @@ import AdminDashboard from "@/pages/admin/AdminDashboard";
 import AdminPackages from "@/pages/admin/AdminPackages";
 import AdminApplications from "@/pages/admin/AdminApplications";
 import AdminFormFields from "@/pages/admin/AdminFormFields";
+import TrackApplicationPage from "@/pages/TrackApplicationPage";
 import AdminSettings from "@/pages/admin/AdminSettings";
 import NotFound from "./pages/NotFound";
 

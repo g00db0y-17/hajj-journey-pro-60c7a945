@@ -42,7 +42,7 @@ export default function AdminPackages() {
     setShowForm(true);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const data = {
       name: form.name,
@@ -54,17 +54,17 @@ export default function AdminPackages() {
     };
 
     if (editId) {
-      updatePackage(editId, data);
+      await updatePackage(editId, data);
       toast({ title: 'Package updated' });
     } else {
-      addPackage(data);
+      await addPackage(data);
       toast({ title: 'Package added' });
     }
     setShowForm(false);
   };
 
-  const handleDelete = (id: string) => {
-    deletePackage(id);
+  const handleDelete = async (id: string) => {
+    await deletePackage(id);
     toast({ title: 'Package deleted' });
   };
 

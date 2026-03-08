@@ -14,7 +14,128 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      applications: {
+        Row: {
+          created_at: string
+          data: Json
+          id: string
+          package_id: string | null
+          status: string
+          tracking_id: string
+        }
+        Insert: {
+          created_at?: string
+          data?: Json
+          id?: string
+          package_id?: string | null
+          status?: string
+          tracking_id: string
+        }
+        Update: {
+          created_at?: string
+          data?: Json
+          id?: string
+          package_id?: string | null
+          status?: string
+          tracking_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "applications_package_id_fkey"
+            columns: ["package_id"]
+            isOneToOne: false
+            referencedRelation: "packages"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      form_fields: {
+        Row: {
+          field_order: number
+          half_width: boolean
+          id: string
+          label: string
+          options: string[] | null
+          placeholder: string
+          required: boolean
+          type: string
+        }
+        Insert: {
+          field_order?: number
+          half_width?: boolean
+          id?: string
+          label: string
+          options?: string[] | null
+          placeholder?: string
+          required?: boolean
+          type: string
+        }
+        Update: {
+          field_order?: number
+          half_width?: boolean
+          id?: string
+          label?: string
+          options?: string[] | null
+          placeholder?: string
+          required?: boolean
+          type?: string
+        }
+        Relationships: []
+      }
+      packages: {
+        Row: {
+          created_at: string
+          description: string
+          duration: string
+          facilities: string[]
+          featured: boolean
+          id: string
+          image: string | null
+          name: string
+          price: number
+        }
+        Insert: {
+          created_at?: string
+          description: string
+          duration: string
+          facilities?: string[]
+          featured?: boolean
+          id?: string
+          image?: string | null
+          name: string
+          price: number
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          duration?: string
+          facilities?: string[]
+          featured?: boolean
+          id?: string
+          image?: string | null
+          name?: string
+          price?: number
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          id: string
+          key: string
+          value: Json
+        }
+        Insert: {
+          id?: string
+          key: string
+          value: Json
+        }
+        Update: {
+          id?: string
+          key?: string
+          value?: Json
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

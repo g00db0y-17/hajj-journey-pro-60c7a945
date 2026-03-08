@@ -2,19 +2,43 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useApp } from '@/context/AppContext';
-import { Search, CheckCircle, Clock, XCircle, Package } from 'lucide-react';
+import { supabase } from '@/integrations/supabase/client';
+import { Search, CheckCircle, Clock, XCircle, Package, Loader2 } from 'lucide-react';
+import { Application } from '@/data/types';
 
 export default function TrackApplicationPage() {
-  const { applications, packages } = useApp();
+  const { packages } = useApp();
   const [trackingId, setTrackingId] = useState('');
   const [searched, setSearched] = useState(false);
+  const [searching, setSearching] = useState(false);
+  const [app, setApp] = useState<Application | null>(null);
 
-  const app = applications.find(a => a.trackingId === trackingId.trim());
   const pkg = app ? packages.find(p => p.id === app.packageId) : null;
 
-  const handleSearch = (e: React.FormEvent) => {
+  const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSearching(true);
     setSearched(true);
+
+    const { data } = await supabase
+      .from('applications')
+      .select('*')
+      .eq('tracking_id', trackingId.trim())
+      .maybeSingle();
+
+    if (data) {
+      setApp({
+        id: data.id,
+        trackingId: data.tracking_id,
+        packageId: data.package_id || '',
+        data: data.data as Record<string, string>,
+        status: data.status as Application['status'],
+        createdAt: data.created_at,
+      });
+    } else {
+      setApp(null);
+    }
+    setSearching(false);
   };
 
   const statusConfig = {
@@ -43,16 +67,16 @@ export default function TrackApplicationPage() {
           <form onSubmit={handleSearch} className="flex gap-3 mb-10">
             <Input
               value={trackingId}
-              onChange={e => { setTrackingId(e.target.value); setSearched(false); }}
+              onChange={e => { setTrackingId(e.target.value); setSearched(false); setApp(null); }}
               placeholder="Enter Tracking ID (e.g., HAJJ-2026-ABC123)"
               className="font-mono text-lg h-12"
             />
-            <Button type="submit" variant="gold" size="lg">
-              <Search className="h-5 w-5" />
+            <Button type="submit" variant="gold" size="lg" disabled={searching}>
+              {searching ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />}
             </Button>
           </form>
 
-          {searched && !app && (
+          {searched && !searching && !app && (
             <div className="text-center py-12 bg-card border rounded-lg">
               <XCircle className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
               <h3 className="text-lg font-semibold text-foreground mb-2">Application Not Found</h3>
@@ -62,7 +86,6 @@ export default function TrackApplicationPage() {
 
           {app && (
             <div className="space-y-6">
-              {/* Status Card */}
               <div className={`border-2 rounded-lg p-6 ${statusConfig[app.status].color}`}>
                 <div className="flex items-center gap-3">
                   {(() => { const Icon = statusConfig[app.status].icon; return <Icon className="h-8 w-8" />; })()}
@@ -73,7 +96,6 @@ export default function TrackApplicationPage() {
                 </div>
               </div>
 
-              {/* Progress Steps */}
               {app.status !== 'rejected' && (
                 <div className="bg-card border rounded-lg p-6">
                   <h3 className="font-semibold text-foreground mb-4">Progress</h3>
@@ -99,7 +121,6 @@ export default function TrackApplicationPage() {
                 </div>
               )}
 
-              {/* Details */}
               <div className="bg-card border rounded-lg p-6">
                 <h3 className="font-semibold text-foreground mb-4">Application Details</h3>
                 <div className="grid grid-cols-2 gap-4 text-sm">

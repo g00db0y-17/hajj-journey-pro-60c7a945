@@ -19,6 +19,8 @@ import AdminApplications from "@/pages/admin/AdminApplications";
 import AdminFormFields from "@/pages/admin/AdminFormFields";
 import TrackApplicationPage from "@/pages/TrackApplicationPage";
 import AdminSettings from "@/pages/admin/AdminSettings";
+import AdminBranding from "@/pages/admin/AdminBranding";
+import DynamicBranding from "@/components/DynamicBranding";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();

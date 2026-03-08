@@ -14,6 +14,7 @@ interface AppContextType {
   deletePackage: (id: string) => Promise<void>;
   addApplication: (app: Omit<Application, 'id' | 'status' | 'createdAt' | 'trackingId'>) => Promise<Application>;
   updateApplicationStatus: (id: string, status: Application['status']) => Promise<void>;
+  updateApplicationNotes: (id: string, notes: string) => Promise<void>;
   updateSettings: (settings: Partial<SiteSettings>) => void;
   setFormFields: (fields: FormField[]) => void;
   addFormField: (field: Omit<FormField, 'id' | 'order'>) => Promise<void>;
@@ -52,6 +53,7 @@ const mapDbApplication = (row: any): Application => ({
   data: row.data as Record<string, string>,
   status: row.status as Application['status'],
   createdAt: row.created_at,
+  adminNotes: row.admin_notes || '',
 });
 
 const mapDbFormField = (row: any): FormField => ({
@@ -162,6 +164,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (error) console.error('updateApplicationStatus error:', error);
   }, []);
 
+  const updateApplicationNotes = useCallback(async (id: string, notes: string) => {
+    const { error } = await supabase.from('applications').update({ admin_notes: notes } as any).eq('id', id);
+    if (!error) setApplications(prev => prev.map(a => a.id === id ? { ...a, adminNotes: notes } : a));
+    if (error) console.error('updateApplicationNotes error:', error);
+  }, []);
+
   const updateSettingsHandler = useCallback((newSettings: Partial<SiteSettings>) => {
     setSettings(prev => ({ ...prev, ...newSettings }));
   }, []);
@@ -220,7 +228,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     <AppContext.Provider value={{
       packages, applications, settings, formFields, isAdmin, loading,
       addPackage, updatePackage, deletePackage,
-      addApplication, updateApplicationStatus,
+      addApplication, updateApplicationStatus, updateApplicationNotes,
       updateSettings: updateSettingsHandler,
       setFormFields, addFormField, updateFormField, deleteFormField,
       login, logout, refreshData: fetchAll,

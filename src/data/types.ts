@@ -90,6 +90,8 @@ export const defaultSettings: SiteSettings = {
   email: 'info@alsafarhajj.com',
   address: '123 Madinah Road, Jeddah, Saudi Arabia',
   mapEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3710.4815695291347!2d39.82563231541592!3d21.42273298578559!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x15c204b74c5f5d1f%3A0xfa7c89b45e3c43e7!2sMecca%2C+Saudi+Arabia!5e0!3m2!1sen!2s!4v1',
+  reapplyCooldownMonths: 3,
+  duplicateCheckField: 'passportNumber',
   socialLinks: {
     facebook: 'https://facebook.com',
     twitter: 'https://twitter.com',

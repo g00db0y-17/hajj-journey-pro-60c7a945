@@ -39,6 +39,7 @@ const App = () => (
               <Route path="/apply/:id" element={<ApplyPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+              <Route path="/track" element={<TrackApplicationPage />} />
             </Route>
 
             {/* Admin Routes */}

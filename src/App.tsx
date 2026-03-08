@@ -31,6 +31,7 @@ const App = () => (
       <AppProvider>
         <Toaster />
         <Sonner />
+        <DynamicBranding />
         <BrowserRouter>
           <Routes>
             {/* Public Routes */}

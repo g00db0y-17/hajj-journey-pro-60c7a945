@@ -14,6 +14,7 @@ interface AppContextType {
   deletePackage: (id: string) => Promise<void>;
   addApplication: (app: Omit<Application, 'id' | 'status' | 'createdAt' | 'trackingId'>) => Promise<Application>;
   updateApplicationStatus: (id: string, status: Application['status']) => Promise<void>;
+  updateApplicationNotes: (id: string, notes: string) => Promise<void>;
   updateSettings: (settings: Partial<SiteSettings>) => void;
   setFormFields: (fields: FormField[]) => void;
   addFormField: (field: Omit<FormField, 'id' | 'order'>) => Promise<void>;
